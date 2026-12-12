@@ -10,6 +10,8 @@
     --line: #c5d8d6;
     --main: #0b6e69;
     --on: #fff;
+    --tint: rgba(11, 110, 105, .08);
+    --shadow: 0 6px 18px rgba(20, 47, 53, .08);
     --ok: #1d7a3e;
     --warn: #946000;
     --bad: #b3261e
@@ -25,6 +27,8 @@
         --line: #32494e;
         --main: #62c9c0;
         --on: #08201f;
+        --tint: rgba(98, 201, 192, .12);
+        --shadow: 0 8px 20px rgba(0, 0, 0, .28);
         --ok: #70d08e;
         --warn: #e9b954;
         --bad: #ff8d84
@@ -40,6 +44,8 @@
     --line: #32494e;
     --main: #62c9c0;
     --on: #08201f;
+    --tint: rgba(98, 201, 192, .12);
+    --shadow: 0 8px 20px rgba(0, 0, 0, .28);
     --ok: #70d08e;
     --warn: #e9b954;
     --bad: #ff8d84
@@ -53,7 +59,8 @@ body {
     margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font: 16px/1.7 "Noto Sans TC", system-ui, sans-serif
+    font: 16px/1.7 "Noto Sans TC", system-ui, sans-serif;
+    transition: background-color 1s, color 1s
 }
 
 main {
@@ -63,10 +70,23 @@ main {
 }
 
 header {
+    position: relative;
+    overflow: hidden;
     background: var(--main);
     color: var(--on);
     padding: 20px;
-    border-radius: 4px 4px 20px 20px
+    border-radius: 4px 4px 20px 20px;
+    animation: fadeUp .45s cubic-bezier(.22, 1, .36, 1) both
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .14) 50%, transparent 65%);
+    transform: translateX(-120%);
+    animation: sheen 4.5s ease-in-out .6s infinite;
+    pointer-events: none
 }
 
 h1 {
@@ -84,7 +104,8 @@ nav {
     display: flex;
     gap: 6px;
     margin: 16px 0;
-    flex-wrap: wrap
+    flex-wrap: wrap;
+    animation: fadeUp .45s cubic-bezier(.22, 1, .36, 1) .06s both
 }
 
 button,
@@ -95,17 +116,28 @@ input {
     border: 1px solid var(--line);
     border-radius: 8px;
     padding: 8px 14px;
-    min-width: 0
+    min-width: 0;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .15s ease
 }
 
 button {
     cursor: pointer
 }
 
+button:hover {
+    border-color: var(--main);
+    transform: translateY(-1px)
+}
+
+button:active {
+    transform: scale(.97)
+}
+
 button[aria-selected=true] {
     background: var(--main);
     color: var(--on);
-    border-color: var(--main)
+    border-color: var(--main);
+    box-shadow: var(--shadow)
 }
 
 :focus-visible {
@@ -117,12 +149,98 @@ input {
     width: 100%
 }
 
+input:focus {
+    border-color: var(--main);
+    box-shadow: 0 0 0 3px var(--tint)
+}
+
+section:not([hidden]) {
+    animation: panelIn .32s cubic-bezier(.22, 1, .36, 1) both
+}
+
+.hot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0 4px;
+    flex-wrap: wrap
+}
+
+.hot-label {
+    font-size: .88rem;
+    font-weight: 500;
+    color: var(--sub);
+    white-space: nowrap
+}
+
+.hot-list {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap
+}
+
+.chip {
+    padding: 4px 12px;
+    font-size: .88rem;
+    border-radius: 999px;
+    background: var(--tint);
+    border-color: transparent;
+    color: var(--main);
+    font-weight: 500;
+    animation: itemIn .28s cubic-bezier(.22, 1, .36, 1) calc(var(--i, 0) * 30ms) both
+}
+
+.chip:hover {
+    background: var(--card);
+    border-color: var(--main)
+}
+
+.chip[aria-pressed=true] {
+    background: var(--main);
+    color: var(--on);
+    border-color: var(--main);
+    box-shadow: var(--shadow)
+}
+
 .box {
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 10px;
     padding: 16px;
-    margin: 12px 0
+    margin: 12px 0;
+    transition: box-shadow .22s ease, border-color .22s ease
+}
+
+.box:hover {
+    box-shadow: var(--shadow)
+}
+
+section:not([hidden]) .box {
+    animation: fadeUp .36s cubic-bezier(.22, 1, .36, 1) both
+}
+
+section:not([hidden]) .box:nth-of-type(2) {
+    animation-delay: 45ms
+}
+
+section:not([hidden]) .box:nth-of-type(3) {
+    animation-delay: 90ms
+}
+
+section:not([hidden]) .box:nth-of-type(4) {
+    animation-delay: 135ms
+}
+
+section:not([hidden]) .box:nth-of-type(5) {
+    animation-delay: 180ms
+}
+
+section:not([hidden]) .box:nth-of-type(6) {
+    animation-delay: 225ms
+}
+
+section:not([hidden]) .box:nth-of-type(7) {
+    animation-delay: 270ms
 }
 
 h2 {
@@ -136,21 +254,63 @@ dl {
 
 .term {
     display: grid;
-    grid-template-columns: 5.5em 1fr;
+    grid-template-columns: 5.5em 1fr auto;
+    align-items: center;
     gap: 10px;
-    padding: 12px 0;
-    border-bottom: 1px dashed var(--line)
+    padding: 12px 10px;
+    margin: 0 -8px;
+    border-radius: 8px;
+    border-bottom: 1px dashed var(--line);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color .18s ease, transform .18s ease;
+    animation: itemIn .26s cubic-bezier(.22, 1, .36, 1) calc(var(--i, 0) * 24ms) both
 }
 
-dt {
+.term:last-child {
+    border-bottom: 0
+}
+
+.term:hover {
+    background: var(--tint);
+    transform: translateX(2px)
+}
+
+.term-arrow {
+    color: var(--sub);
+    font-size: 1.3rem;
+    line-height: 1;
+    transition: transform .18s ease, color .18s ease
+}
+
+.term:hover .term-arrow {
+    color: var(--main);
+    transform: translateX(3px)
+}
+
+.empty {
+    margin: 4px 0;
+    color: var(--sub);
+    animation: itemIn .24s ease both
+}
+
+dt,
+.abbr {
     font-weight: 800;
     color: var(--main);
     font-size: 1.2rem;
     overflow-wrap: anywhere
 }
 
-dd {
-    margin: 0
+dd,
+.term-body {
+    margin: 0;
+    min-width: 0
+}
+
+.term-body b,
+.term-summary {
+    display: block
 }
 
 small {
@@ -167,7 +327,12 @@ small {
 output {
     display: block;
     margin-top: 10px;
-    font-weight: 800
+    font-weight: 800;
+    transition: color .2s ease
+}
+
+output.pop {
+    animation: popIn .28s cubic-bezier(.22, 1, .36, 1)
 }
 
 li {
@@ -177,4 +342,345 @@ li {
 ul {
     padding-left: 1.3em;
     margin: 0
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+@keyframes panelIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+@keyframes itemIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+@keyframes popIn {
+    0% {
+        opacity: .45;
+        transform: scale(.97)
+    }
+
+    60% {
+        transform: scale(1.015)
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1)
+    }
+}
+
+@keyframes sheen {
+
+    0%,
+    65% {
+        transform: translateX(-120%)
+    }
+
+    100% {
+        transform: translateX(120%)
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important
+    }
+
+    header::after {
+        display: none
+    }
+}
+
+.theme {
+    float: right;
+    position: relative;
+    width: 44px;
+    height: 44px;
+    margin: 0 0 8px 8px;
+    padding: 0;
+    border-radius: 50%;
+    overflow: hidden
+}
+
+.theme svg {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+    transition: opacity 1s ease-out, transform 1s ease-out
+}
+
+.sun-logo {
+    opacity: 1;
+    transform: translateY(0) rotateZ(0deg)
+}
+
+.moon-logo {
+    opacity: 0;
+    transform: translateY(20%) rotateZ(50deg)
+}
+
+.theme.is-dark .sun-logo {
+    opacity: 0;
+    transform: translateY(20%) rotateZ(100deg)
+}
+
+.theme.is-dark .moon-logo {
+    opacity: 1;
+    transform: translateY(0) rotateZ(0deg)
+}
+
+.cats {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 10px
+}
+
+a {
+    color: var(--main);
+    overflow-wrap: anywhere
+}
+
+
+/* 熱門搜尋：泡泡風（圓形膠囊、彈跳、光暈） */
+.hot .chip:hover {
+    transform: translateY(-4px) scale(1.08);
+    box-shadow: 0 8px 16px var(--tint), 0 0 0 4px var(--tint);
+    transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s ease
+}
+
+.hot .chip[aria-pressed=true] {
+    animation: pulse 1.6s ease-out infinite
+}
+
+@keyframes pulse {
+    from {
+        box-shadow: 0 0 0 0 var(--main)
+    }
+
+    to {
+        box-shadow: 0 0 0 10px transparent
+    }
+}
+
+/* 分類：頁籤風（方角、色塊由左向右滑入、底線） */
+.cats {
+    border-bottom: 2px solid var(--line);
+    gap: 2px
+}
+
+.cat {
+    border: 0;
+    border-radius: 6px 6px 0 0;
+    padding: 6px 14px;
+    font-size: .92rem;
+    background: linear-gradient(var(--main), var(--main)) left bottom / 0 3px no-repeat, linear-gradient(var(--tint), var(--tint)) left / 0 100% no-repeat;
+    transition: background-size .3s ease, color .2s ease
+}
+
+.cat:hover {
+    transform: none;
+    background-size: 100% 3px, 100% 100%
+}
+
+.cat[aria-pressed=true] {
+    background-size: 100% 4px, 100% 100%;
+    color: var(--main);
+    font-weight: 800
+}
+
+/* 進場動畫結束後放開 transform，hover 彈跳才會生效 */
+.hot .chip {
+    animation-fill-mode: backwards
+}
+
+/* 名詞詳細頁 */
+.detail-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500
+}
+
+.detail-cat {
+    font-size: .85rem;
+    font-weight: 500;
+    color: var(--main);
+    background: var(--tint);
+    padding: 4px 12px;
+    border-radius: 999px
+}
+
+.detail-hero {
+    border-top: 4px solid var(--main)
+}
+
+.detail-abbr {
+    display: inline-block;
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--main);
+    line-height: 1.2
+}
+
+.detail-hero h2 {
+    font-size: 1.35rem;
+    margin: 4px 0 2px
+}
+
+.detail-en {
+    color: var(--sub);
+    margin: 0 0 12px;
+    font-size: .95rem
+}
+
+.detail-lead {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--tint);
+    font-weight: 500
+}
+
+.detail-tool {
+    margin-top: 12px
+}
+
+.detail-tool-btn {
+    background: var(--main);
+    color: var(--on);
+    border-color: var(--main);
+    font-weight: 500
+}
+
+.detail-tool-btn:hover {
+    box-shadow: var(--shadow)
+}
+
+.detail-text {
+    margin: 0
+}
+
+.detail-alert {
+    border-left: 4px solid var(--warn)
+}
+
+.related-list {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap
+}
+
+.related-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--tint);
+    color: var(--main);
+    text-decoration: none;
+    font-size: .9rem;
+    font-weight: 500;
+    border: 1px solid transparent;
+    transition: transform .18s ease, background-color .18s ease, border-color .18s ease
+}
+
+.related-chip:hover {
+    background: var(--card);
+    border-color: var(--main);
+    transform: translateY(-2px)
+}
+
+.detail-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px
+}
+
+.detail-nav a {
+    display: block;
+    padding: 12px 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease
+}
+
+.detail-nav a:hover {
+    border-color: var(--main);
+    box-shadow: var(--shadow);
+    transform: translateY(-1px)
+}
+
+.detail-nav .nav-next {
+    text-align: right;
+    grid-column: 2
+}
+
+.detail-nav small {
+    font-size: .8rem;
+    margin-bottom: 2px
+}
+
+.detail-nav strong {
+    color: var(--main)
+}
+
+@media (max-width: 520px) {
+    .detail-nav {
+        grid-template-columns: 1fr
+    }
+
+    .detail-nav .nav-next {
+        grid-column: auto;
+        text-align: left
+    }
 }
