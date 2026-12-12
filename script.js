@@ -526,3 +526,18 @@ $("theme").onclick = () => {
     try { localStorage.setItem("theme", root.dataset.theme); } catch (e) { }
     labelTheme();
 };
+// 釣魚信辨識練習
+function updateMail(note) {
+    const n = $("mail").querySelectorAll(".found").length;
+    show($("mail-result"), `已找到 ${n} / 4${note ? "。" + note : ""}${n === 4 ? " 全部找到了！" : ""}`, n === 4 ? "ok" : "");
+}
+$("mail").onclick = e => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    btn.classList.add(btn.dataset.bad ? "found" : "safe");
+    updateMail(btn.dataset.bad || btn.dataset.ok);
+};
+$("mail-reset").onclick = () => {
+    $("mail").querySelectorAll("button").forEach(b => b.classList.remove("found", "safe"));
+    updateMail("");
+};

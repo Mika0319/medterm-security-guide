@@ -684,3 +684,45 @@ a {
         text-align: left
     }
 }
+
+/* 釣魚信練習與通報流程 */
+.mail {
+    display: grid;
+    gap: 4px;
+    padding: 8px;
+    border: 1px dashed var(--line);
+    border-radius: 8px
+}
+
+.mail button {
+    text-align: left;
+    border-color: transparent;
+    overflow-wrap: anywhere
+}
+
+.mail button.found {
+    border-color: var(--bad);
+    color: var(--bad);
+    font-weight: 800
+}
+
+.mail button.found::before {
+    content: "⚠ "
+}
+
+.mail button.safe {
+    color: var(--sub)
+}
+
+#mail-result {
+    margin-bottom: 8px
+}
+
+.steps {
+    margin: 0;
+    padding-left: 1.4em
+}
+
+.steps b {
+    display: block
+}

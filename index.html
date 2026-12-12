@@ -102,6 +102,31 @@
                 <output id="pwr" aria-live="polite"></output>
                 <small>請勿輸入真實密碼。本頁僅在瀏覽器內做簡易檢查，不能代表實際安全強度。</small>
             </div>
+            <div class="box">
+                <h2>釣魚信辨識練習</h2>
+                <p>下面是虛構的院內通知信，請點出 4 個可疑的地方。</p>
+                <div id="mail" class="mail">
+                    <button type="button" data-bad="寄件網域把 i 換成數字 1，冒充院內網域。">寄件者：資訊室 &lt;it@hosp1tal-support.example&gt;</button>
+                    <button type="button" data-bad="用期限和停權製造壓力，催你不查證就行動。">主旨：【緊急】1 小時內未驗證，帳號將停用</button>
+                    <button type="button" data-ok="一般問候語，單看這句看不出問題。">同仁您好：</button>
+                    <button type="button" data-bad="要求提供密碼是明顯警訊，請改用已知的院內分機查證。">請回覆您的帳號與目前密碼，以便系統升級。</button>
+                    <button type="button" data-bad="連結不是院內網域；點擊前要先核對實際網址。">立即驗證：http://login-check.example/verify</button>
+                    <button type="button" data-ok="一般結尾語。但有禮貌不代表信件安全。">敬祝　工作順利</button>
+                </div>
+                <output id="mail-result" aria-live="polite">已找到 0 / 4</output>
+                <button type="button" id="mail-reset">重新練習</button>
+            </div>
+            <div class="box">
+                <h2>資安事件通報流程</h2>
+                <ol class="steps">
+                    <li><b>停止操作並斷網</b>拔網路線或關閉 Wi-Fi，先不要自行關機或刪除檔案。</li>
+                    <li><b>立即通報</b>聯絡資訊單位與單位主管，說明時間、點了什麼、輸入過什麼。</li>
+                    <li><b>保留證據</b>保留可疑郵件，拍下異常畫面。</li>
+                    <li><b>更換密碼</b>若輸入過密碼，用另一台安全的裝置更換，相同密碼的帳號一併更換。</li>
+                    <li><b>配合後續處理</b>疑似病人資料外洩時，由院方依規定通報與通知當事人。</li>
+                </ol>
+                <small>一般性參考流程，實際步驟與聯絡窗口以院內規定為準。</small>
+            </div>
         </section>
 
         <section id="src" hidden>
