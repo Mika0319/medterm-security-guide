@@ -18,14 +18,44 @@ const T = [
     ["QID", "Quater In Die", "每日四次", "用藥頻次"],
     ["ER", "Emergency Room", "急診室", "緊急傷病處置單位"],
     ["ICU", "Intensive Care Unit", "加護病房", "重症病人照護單位"],
-    ["EMR", "Electronic Medical Record", "電子病歷", "含敏感個資，存取須符合職務需要"]];
+    ["EMR", "Electronic Medical Record", "電子病歷", "含敏感個資，存取須符合職務需要"],
+    ["GCS", "Glasgow Coma Scale", "格拉斯哥昏迷指數", "總分 3–15 分，分數越低意識狀態越差"],
+    ["HDL-C", "High-Density Lipoprotein Cholesterol", "高密度脂蛋白膽固醇", "建議男性高於 40、女性高於 50 mg/dL"],
+    ["eGFR", "Estimated Glomerular Filtration Rate", "估算腎絲球過濾率", "低於 60 持續 3 個月以上需留意慢性腎臟病"],
+    ["CXR", "Chest X-ray", "胸部 X 光", "檢查肺部、心臟大小等"],
+    ["CT", "Computed Tomography", "電腦斷層掃描", "以 X 光取得身體橫切面影像"],
+    ["MRI", "Magnetic Resonance Imaging", "磁振造影", "利用磁場與無線電波成像，無游離輻射"],
+    ["QD", "Quaque Die", "每日一次", "易與 QID 混淆，建議直接寫「每日一次」"],
+    ["AC", "Ante Cibum", "飯前", "用藥或檢驗時機"],
+    ["PC", "Post Cibum", "飯後", "用藥或檢驗時機"],
+    ["HS", "Hora Somni", "睡前", "用藥時機；容易誤讀，建議寫明「睡前」"],
+    ["STAT", "Statim", "立即", "需馬上執行的醫囑"],
+    ["PO", "Per Os", "口服", "經由口腔給藥"],
+    ["IV", "Intravenous", "靜脈注射", "藥物或輸液直接進入靜脈"],
+    ["OPD", "Outpatient Department", "門診", "不需住院的看診單位"],
+    ["OR", "Operating Room", "手術室", "執行手術的單位"],
+    ["BH", "Body Height", "身高", "單位常用公分 cm"],
+    ["BW", "Body Weight", "體重", "單位常用公斤 kg"],
+    ["AST", "Aspartate Aminotransferase", "天門冬胺酸轉胺酶", "常見參考值約 40 U/L 以下，依實驗室而異"],
+    ["ALT", "Alanine Aminotransferase", "丙胺酸轉胺酶", "常見參考值約 40 U/L 以下，依實驗室而異"],
+    ["BUN", "Blood Urea Nitrogen", "血中尿素氮", "常見約 7–20 mg/dL，依實驗室而異"],
+    ["Cr", "Creatinine", "肌酸酐", "參考值依性別、肌肉量與實驗室而異"],
+    ["TC", "Total Cholesterol", "總膽固醇", "理想值低於 200 mg/dL"],
+    ["CRP", "C-Reactive Protein", "C 反應蛋白", "發炎或感染時上升"],
+    ["WBC", "White Blood Cell", "白血球", "常見約 4,000–10,000 /µL"],
+    ["Hb", "Hemoglobin", "血紅素", "男約 13–17、女約 12–16 g/dL"],
+    ["PLT", "Platelet", "血小板", "常見約 15–45 萬 /µL"],
+    ["IM", "Intramuscular", "肌肉注射", "藥物注入肌肉組織"],
+    ["SC", "Subcutaneous", "皮下注射", "藥物注入皮下組織；建議寫明「皮下」"],
+    ["DNR", "Do Not Resuscitate", "不施行心肺復甦術", "依法定程序簽署意願書或同意書"],
+    ["NICU", "Neonatal Intensive Care Unit", "新生兒加護病房", "照護早產兒與重症新生兒"]];
 const HOT = ["BP", "SpO2", "HbA1c", "ECG", "CBC", "NPO", "EMR", "血糖", "用藥"];
 const CATS = {
     "全部": null,
-    "生命徵象": ["BP", "HR", "RR", "BT", "SpO2"],
-    "檢驗與指標": ["BMI", "BS", "HbA1c", "TG", "LDL-C", "ECG", "CBC"],
-    "用藥與醫囑": ["NPO", "PRN", "BID", "TID", "QID"],
-    "單位與紀錄": ["ER", "ICU", "EMR"]
+    "生命徵象": ["BP", "HR", "RR", "BT", "SpO2", "GCS"],
+    "檢驗與指標": ["BMI", "BS", "HbA1c", "TG", "LDL-C", "ECG", "CBC", "HDL-C", "eGFR", "CXR", "CT", "MRI", "BH", "BW", "AST", "ALT", "BUN", "Cr", "TC", "CRP", "WBC", "Hb", "PLT"],
+    "用藥與醫囑": ["NPO", "PRN", "BID", "TID", "QID", "QD", "AC", "PC", "HS", "STAT", "PO", "IV", "IM", "SC"],
+    "單位與紀錄": ["ER", "ICU", "EMR", "OPD", "OR", "DNR", "NICU"]
 };
 let cat = "全部";
 const DETAILS = {
@@ -314,6 +344,38 @@ const DETAILS = {
         tool: { tab: "sec", label: "前往資安衛教專區" }
     }
 };
+// 新增名詞的詳細說明（只有簡介）
+DETAILS["GCS"] = { intro: "由睜眼、語言與運動三項反應評分，用來評估並追蹤意識狀態。" };
+DETAILS["HDL-C"] = { intro: "常稱為「好的膽固醇」，可協助將周邊膽固醇運回肝臟代謝。" };
+DETAILS["eGFR"] = { intro: "依肌酸酐、年齡與性別等估算腎臟過濾功能，單位為 mL/min/1.73m²。" };
+DETAILS["CXR"] = { intro: "以少量游離輻射取得胸腔影像。懷孕或可能懷孕者應事先告知。" };
+DETAILS["CT"] = { intro: "掃描速度快，常用於急症評估。部分檢查需注射顯影劑，應告知過敏史與腎功能狀況。" };
+DETAILS["MRI"] = { intro: "軟組織解析度佳。體內有心律調節器或金屬植入物者必須事先告知。" };
+DETAILS["QD"] = { intro: "許多用藥安全單位將 QD 列為不建議使用的縮寫，以避免給藥錯誤。" };
+DETAILS["AC"] = { intro: "表示於進餐前執行，實際間隔時間依醫囑或藥袋指示。" };
+DETAILS["PC"] = { intro: "表示於進餐後執行，實際間隔時間依醫囑或藥袋指示。" };
+DETAILS["HS"] = { intro: "HS 可能與其他寫法混淆，書寫醫囑時以中文寫明較安全。" };
+DETAILS["STAT"] = { intro: "用於緊急情況的檢查、給藥或處置。" };
+DETAILS["PO"] = { intro: "藥品由口服用；能否磨粉或剝半應先詢問藥師。" };
+DETAILS["IV"] = { intro: "作用快，須由醫事人員執行，並觀察注射部位與過敏反應。" };
+DETAILS["OPD"] = { intro: "提供初診、複診與追蹤等服務。" };
+DETAILS["OR"] = { intro: "需嚴格無菌管制，術前會多次核對病人身分、部位與術式。" };
+// 第二批新增名詞的詳細說明
+DETAILS["BH"] = { intro: "用於計算 BMI 與部分藥物劑量。" };
+DETAILS["BW"] = { intro: "用於計算 BMI、藥物劑量與監測體液變化。" };
+DETAILS["AST"] = { intro: "又稱 GOT。肝臟、心肌與肌肉受損時可能上升。" };
+DETAILS["ALT"] = { intro: "又稱 GPT。主要用於評估肝細胞是否受損。" };
+DETAILS["BUN"] = { intro: "評估腎功能的指標之一，也受脫水與蛋白質攝取影響。" };
+DETAILS["Cr"] = { intro: "肌肉代謝產物，由腎臟排出，是評估腎功能的常用指標。" };
+DETAILS["TC"] = { intro: "血液中各類膽固醇的總量，需與 LDL-C、HDL-C 一併判讀。" };
+DETAILS["CRP"] = { intro: "由肝臟製造的急性期蛋白，參考值依檢驗方法而異。" };
+DETAILS["WBC"] = { intro: "免疫細胞，數值異常可能與感染、發炎或血液疾病有關。" };
+DETAILS["Hb"] = { intro: "紅血球中攜帶氧氣的蛋白質，偏低表示可能貧血。" };
+DETAILS["PLT"] = { intro: "參與止血與凝血，過低時出血風險增加。" };
+DETAILS["IM"] = { intro: "常見部位包括上臂三角肌與臀部，須由醫事人員執行。" };
+DETAILS["SC"] = { intro: "常用於胰島素等藥物。SC 容易被誤讀，許多用藥安全單位建議直接寫明途徑。" };
+DETAILS["DNR"] = { intro: "病人臨終時不進行急救的決定，不代表停止一般照護。" };
+DETAILS["NICU"] = { intro: "提供持續監測與呼吸、營養等支持。" };
 const $ = id => document.getElementById(id);
 let activeTab = "terms";
 let pendingFocus = null;
@@ -407,18 +469,18 @@ function renderDetail(id) {
             <h2>名詞說明</h2>
             <p class="detail-text">${d.intro}</p>
         </div>
-        <div class="box">
+        ${d.points ? `<div class="box">
             <h2>參考數值與重點</h2>
             <ul>${d.points.map(p => `<li>${p}</li>`).join("")}</ul>
-        </div>
-        <div class="box">
+        </div>` : ""}
+        ${d.tips ? `<div class="box">
             <h2>量測與實務提醒</h2>
             <ul>${d.tips.map(t => `<li>${t}</li>`).join("")}</ul>
-        </div>
-        <div class="box detail-alert">
+        </div>` : ""}
+        ${d.alert ? `<div class="box detail-alert">
             <h2>何時需特別留意</h2>
             <p class="detail-text">${d.alert}</p>
-        </div>
+        </div>` : ""}
         ${relHtml ? `<div class="box"><h2>相關名詞</h2><div class="related-list">${relHtml}</div></div>` : ""}
         <nav class="detail-nav" aria-label="前後名詞切換">
             ${prev ? `<a class="nav-prev" href="#term/${encodeURIComponent(prev[0])}"><small>← 上一個名詞</small><strong>${prev[0]}</strong> ${prev[2]}</a>` : ""}
