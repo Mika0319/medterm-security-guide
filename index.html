@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>醫療名詞與資安衛教小幫手</title>
+    <meta name="claude:search" content="醫療名詞與資安衛教即時查詢系統。可查詢常見醫學縮寫、試算 BMI、判讀血壓，並閱讀病人隱私、社交工程與密碼設定要點、檢查示範密碼。繁體中文單頁式衛教工具。">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main>
+        <header>
+            <h1>醫療名詞與資安衛教小幫手</h1>
+            <p>查縮寫、看數值、守住病人資料。</p>
+        </header>
+        <nav role="tablist">
+            <button role="tab" data-t="terms" aria-selected="true">名詞查詢</button>
+            <button role="tab" data-t="health" aria-selected="false">健康數值</button>
+            <button role="tab" data-t="sec" aria-selected="false">資安衛教</button>
+        </nav>
+
+        <section id="terms">
+            <input id="q" type="search" placeholder="輸入縮寫、中文或英文，例如 BP、血糖" aria-label="搜尋醫學名詞">
+            <div class="box">
+                <dl id="list"></dl>
+            </div>
+        </section>
+
+        <section id="health" hidden>
+            <div class="box">
+                <h2>BMI 試算（成人）</h2>
+                <div class="two">
+                    <label>身高（公分）<input id="h" type="number" inputmode="decimal"></label>
+                    <label>體重（公斤）<input id="w" type="number" inputmode="decimal"></label>
+                </div>
+                <output id="bmi" aria-live="polite">輸入身高與體重即可計算。</output>
+                <small>國健署成人標準：低於 18.5 過輕；18.5 至未滿 24 健康；24 至未滿 27 過重；27 以上肥胖。</small>
+            </div>
+            <div class="box">
+                <h2>血壓判讀（成人）</h2>
+                <div class="two">
+                    <label>收縮壓 mmHg<input id="s" type="number" inputmode="numeric"></label>
+                    <label>舒張壓 mmHg<input id="d" type="number" inputmode="numeric"></label>
+                </div>
+                <output id="bp" aria-live="polite">輸入兩個數值即可判讀。</output>
+                <small>依台灣 2022 年高血壓指引的 130/80 標準分級。診斷應以多天居家量測平均值為準（722 原則：連續 7 天、早晚各 1 次時段、每次量 2 遍）。</small>
+            </div>
+            <small>結果僅供衛教參考，不能取代醫師診斷。兒童、孕婦適用的標準不同。若血壓很高並伴隨胸痛、喘、單側無力或說話不清，請立即撥打 119。</small>
+        </section>
+
+        <section id="sec" hidden>
+            <div class="box">
+                <h2>病人隱私保護</h2>
+                <ul>
+                    <li>病歷、醫療、基因與健康檢查資料屬個資法的特種個資，蒐集與利用限制更嚴。</li>
+                    <li>只查看職務上需要的病歷，不因好奇查詢親友或名人。</li>
+                    <li>離開座位就鎖定螢幕；不在電梯、餐廳談論可辨識病人的內容。</li>
+                    <li>不用私人通訊軟體或個人信箱傳送病人照片與資料。</li>
+                </ul>
+            </div>
+            <div class="box">
+                <h2>社交工程防範</h2>
+                <ul>
+                    <li>催促「立即處理、否則停權」的信件，先停下來查證。</li>
+                    <li>核對寄件者網域與連結實際網址，不開啟預期外的附件。</li>
+                    <li>自稱資訊室或主管來電索取密碼、驗證碼時，掛斷後用院內分機回撥。</li>
+                    <li>撿到的隨身碟不要插入電腦；誤點連結時立即通報資訊單位。</li>
+                </ul>
+            </div>
+            <div class="box">
+                <h2>密碼設定</h2>
+                <ul>
+                    <li>越長越好：建議至少 15 個字元，可用多個不相關詞語組成。</li>
+                    <li>每個系統使用不同密碼，搭配密碼管理工具，並開啟多因子驗證。</li>
+                    <li>避開生日、員編、電話與常見密碼，不共用帳號、不貼便利貼。</li>
+                    <li>以上參考美國 NIST SP 800-63B；院內規定（如定期更換、字元組合）不同時，請依院內規定。</li>
+                </ul>
+            </div>
+            <div class="box">
+                <h2>密碼練習檢查</h2>
+                <input id="pw" type="text" autocomplete="off" placeholder="請輸入虛構的示範密碼" aria-label="示範密碼">
+                <output id="pwr" aria-live="polite"></output>
+                <small>請勿輸入真實密碼。本頁僅在瀏覽器內做簡易檢查，不能代表實際安全強度。</small>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,180 @@
+:root {
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    --bg: #eef4f3;
+    --card: #fff;
+    --ink: #142f35;
+    --sub: #4f686d;
+    --line: #c5d8d6;
+    --main: #0b6e69;
+    --on: #fff;
+    --ok: #1d7a3e;
+    --warn: #946000;
+    --bad: #b3261e
+}
+
+@media(prefers-color-scheme:dark) {
+    :root:not([data-theme=light]) {
+        color-scheme: dark;
+        --bg: #0f1d20;
+        --card: #182a2e;
+        --ink: #e5f0ef;
+        --sub: #a3bcbf;
+        --line: #32494e;
+        --main: #62c9c0;
+        --on: #08201f;
+        --ok: #70d08e;
+        --warn: #e9b954;
+        --bad: #ff8d84
+    }
+}
+
+:root[data-theme=dark] {
+    color-scheme: dark;
+    --bg: #0f1d20;
+    --card: #182a2e;
+    --ink: #e5f0ef;
+    --sub: #a3bcbf;
+    --line: #32494e;
+    --main: #62c9c0;
+    --on: #08201f;
+    --ok: #70d08e;
+    --warn: #e9b954;
+    --bad: #ff8d84
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.7 "Noto Sans TC", system-ui, sans-serif
+}
+
+main {
+    max-width: 760px;
+    margin: auto;
+    padding: 20px 16px 48px
+}
+
+header {
+    background: var(--main);
+    color: var(--on);
+    padding: 20px;
+    border-radius: 4px 4px 20px 20px
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.35
+}
+
+header p {
+    margin: 6px 0 0
+}
+
+nav {
+    display: flex;
+    gap: 6px;
+    margin: 16px 0;
+    flex-wrap: wrap
+}
+
+button,
+input {
+    font: inherit;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 14px;
+    min-width: 0
+}
+
+button {
+    cursor: pointer
+}
+
+button[aria-selected=true] {
+    background: var(--main);
+    color: var(--on);
+    border-color: var(--main)
+}
+
+:focus-visible {
+    outline: 3px solid var(--warn);
+    outline-offset: 2px
+}
+
+input {
+    width: 100%
+}
+
+.box {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 12px 0
+}
+
+h2 {
+    font-size: 1.1rem;
+    margin: 0 0 8px
+}
+
+dl {
+    margin: 0
+}
+
+.term {
+    display: grid;
+    grid-template-columns: 5.5em 1fr;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--line)
+}
+
+dt {
+    font-weight: 800;
+    color: var(--main);
+    font-size: 1.2rem;
+    overflow-wrap: anywhere
+}
+
+dd {
+    margin: 0
+}
+
+small {
+    color: var(--sub);
+    display: block
+}
+
+.two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px
+}
+
+output {
+    display: block;
+    margin-top: 10px;
+    font-weight: 800
+}
+
+li {
+    margin-bottom: 4px
+}
+
+ul {
+    padding-left: 1.3em;
+    margin: 0
+}
